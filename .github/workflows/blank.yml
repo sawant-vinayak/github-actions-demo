@@ -1,0 +1,9 @@
+name: My First GHA Code
+on: workflow_dispatch
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+    steps:
+      - name: First GHA task
+        run: echo "Welcome to GHA and This is first task"
+  
