@@ -5,5 +5,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: First GHA task
-        run: echo "Welcome to GHA and This is first task"
+        run: |
+          echo "Starting GitHub Actions Demo"
+
+          echo "Checking Linux version"
+          uname -a
+
+          echo "Checking current directory"
+          pwd
+
+          echo "Creating a directory"
+          mkdir demo-folder
+
+          echo "Creating a file"
+          touch demo-folder/info.txt
+
+          echo "Listing directory contents"
+          ls -l demo-folder
+
+          echo "Workflow completed successfully!"
   
