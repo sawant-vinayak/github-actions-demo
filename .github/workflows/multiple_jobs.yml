@@ -1,0 +1,18 @@
+name: writing mutliple jobs in GHA
+on: workflow_dispatch
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo "Running Build stage"
+  Test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test
+        run: echo "running Test stage"
+  Deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Running Deploy stage"
