@@ -1,8 +1,14 @@
-name: run gha
+name: test GHA
 on: workflow_dispatch
 jobs:
-  Build:
+  Test Run:
     runs-on: ubuntu-latest
     steps:
-      - name: first task
-        run: echo "one"
+      - name: first
+        run: |
+          uptime
+          date
+          df -h
+          ls
+          pwd
+          
