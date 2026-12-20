@@ -1,7 +1,7 @@
 name: test GHA
 on: workflow_dispatch
 jobs:
-  Test Run:
+  Test_Run:
     runs-on: ubuntu-latest
     steps:
       - name: first
