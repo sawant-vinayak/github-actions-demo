@@ -1,14 +1,18 @@
-name: test GHA
+name: daily practice
 on: workflow_dispatch
 jobs:
-  Test_Run:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: first
-        run: |
-          uptime
-          date
-          df -h
-          ls
-          pwd
-          
+      - name: Build
+        run: echo "build"
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test
+        run: echo "Test"
+  Deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy
+        run: echo "deploy"
