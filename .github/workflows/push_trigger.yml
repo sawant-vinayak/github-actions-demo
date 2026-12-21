@@ -1,5 +1,10 @@
 name: push trigger demo
-on: push
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - release/**
 jobs:
   push:
     runs-on: ubuntu-latest
