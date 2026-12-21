@@ -1,0 +1,21 @@
+name: Sequence Execution Demo
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build sequntially
+        run: echo " Building sequntially"
+
+  Test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Test sequntially
+        run: echo " Test Post Buid"
+
+  Deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy sequntially
+        run: echo "Deploy post Test"
