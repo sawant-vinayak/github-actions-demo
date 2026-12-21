@@ -1,0 +1,8 @@
+name: push trigger demo
+on: push
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testing push trigger in GHA
+        run: echo " Push trigger Testing"
