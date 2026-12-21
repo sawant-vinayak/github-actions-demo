@@ -1,0 +1,11 @@
+name: pull request demo
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build
+        run: echo " PR test on build stage"
