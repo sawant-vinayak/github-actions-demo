@@ -1,16 +1,12 @@
-name: test
-on: workflow_dispatch
+name: triggers
+on:
+  push:
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: build
-        run: echo " one "
-
-  Test:
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: test
-        run: echo "test"
-  
+      - name: Build
+        run: echo " run"
