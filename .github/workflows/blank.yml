@@ -1,27 +1,16 @@
-name: My First GHA Code
+name: test
 on: workflow_dispatch
 jobs:
-  hello-world:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: First GHA task
-        run: |
-          echo "Starting GitHub Actions Demo"
+      - name: build
+        run: echo " one "
 
-          echo "Checking Linux version"
-          uname -a
-
-          echo "Checking current directory"
-          pwd
-
-          echo "Creating a directory"
-          mkdir demo-folder
-
-          echo "Creating a file"
-          touch demo-folder/info.txt
-
-          echo "Listing directory contents"
-          ls -l demo-folder
-
-          echo "Workflow completed successfully!"
+  Test:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: test
+        run: echo "test"
   
