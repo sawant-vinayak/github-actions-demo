@@ -1,0 +1,17 @@
+name: Action Demo in GHA
+on:
+  push:
+    branches:
+      - main
+jobs:
+  github-action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git check out
+        uses: actions/checkout@v7
+
+      - name: Display pwd on runner and show index.html
+        run: |
+          ls
+          pwd
+          cat index.html
