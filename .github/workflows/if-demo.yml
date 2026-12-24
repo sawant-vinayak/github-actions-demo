@@ -11,5 +11,7 @@ jobs:
       - name: Test if condition
         if: github.ref.main == 'main'
         run: echo "runninc for main brach"
+      - name: Run this step
+        run: echo "Running this step"
 
       
