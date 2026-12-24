@@ -11,3 +11,8 @@ jobs:
         run: |
           echo "This workflow is triggerred by ${{ github.actor }}"
           echo "The repository is ${{ github.repository }}"
+
+      - name: print all context-variables
+        run: echo "${{ toJson(github)}}"
+
+      
