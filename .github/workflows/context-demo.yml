@@ -15,4 +15,7 @@ jobs:
       - name: print all context-variables
         run: echo "${{ toJson(github)}}"
 
+      - name: Print env details of runner
+        run: printenv
+
       
