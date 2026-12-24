@@ -1,0 +1,25 @@
+name: Output Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  output-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate application version
+        id: generate
+        run: echo "version=v1.0.0" >> "$GITHUB_OUTPUT"
+
+      - name: Build application
+        run: |
+          echo "Building version ${{ steps.generate.outputs.version }}"
+
+      - name: Test application
+        run: |
+          echo "Testing version ${{ steps.generate.outputs.version }}"
+
+      - name: Deploy application
+        run: |
+          echo "Deploying version ${{ steps.generate.outputs.version }}"
