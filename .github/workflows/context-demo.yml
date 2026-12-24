@@ -1,0 +1,13 @@
+name: context variables demo
+on:
+  push:
+    branches:
+      - main
+jobs:
+  context-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: use context-variables
+        run: |
+          echo "This workflow is triggerred by ${{ github.actor }}"
+          echo "The repository is ${{ github.repository }}"
