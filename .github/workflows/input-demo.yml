@@ -6,6 +6,12 @@ on:
         description: Choose the ENV
         required: true
         default: dev
+        type: choice
+        options:
+          - Dev
+          - Test
+          - Stage
+          - Prod
 jobs:
   input-demo:
     runs-on: ubuntu-latest
