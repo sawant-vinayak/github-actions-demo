@@ -1,17 +1,26 @@
-name: If condiion Demo
+name: If Condition Demo
+
 on:
   push:
     branches:
       - main
-      - develop
-jobs:
-  test-if-cond:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Test if condition
-        if: github.ref_name == 'main'
-        run: echo "runninc for main brach"
-      - name: Run this step
-        run: echo "Running this step"
+      - dev
 
-      
+jobs:
+  branch-condition:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display branch
+        run: echo "Current branch is ${{ github.ref_name }}"
+
+      - name: Production deployment
+        if: github.ref == 'refs/heads/main'
+        run: echo "Deploying to Production"
+
+      - name: Development deployment
+        if: github.ref == 'refs/heads/dev'
+        run: echo "Deploying to Development"
+
+      - name: Common step
+        run: echo "Executing common step"
