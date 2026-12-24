@@ -1,25 +1,43 @@
-name: Output Demo
+name: Job Output Demo
 
 on:
   workflow_dispatch:
 
 jobs:
-  output-demo:
+  build:
+    runs-on: ubuntu-latest
+
+    outputs:
+      app_version: ${{ steps.generate.outputs.version }}
+
+    steps:
+      - name: Generate version
+        id: generate
+        run: echo "version=v2.0.0" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Generate application version
-        id: generate
-        run: echo "version=v1.0.0" >> "$GITHUB_OUTPUT"
-
-      - name: Build application
-        run: |
-          echo "Building version ${{ steps.generate.outputs.version }}"
-
       - name: Test application
         run: |
-          echo "Testing version ${{ steps.generate.outputs.version }}"
+          echo "Testing ${{ needs.build.outputs.app_version }}"
 
+  deploy:
+    needs: [build, test]
+    runs-on: ubuntu-latest
+
+    steps:
       - name: Deploy application
         run: |
-          echo "Deploying version ${{ steps.generate.outputs.version }}"
+          echo "Deploying ${{ needs.build.outputs.app_version }}"
+
+  notify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notification
+        run: |
+          echo "Successfully deployed ${{ needs.build.outputs.app_version }}"
