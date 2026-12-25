@@ -5,7 +5,7 @@ on:
 
 jobs:
   test-runner:
-    runs-on: [self-hosted, linux, x64, aws, ec2]
+    runs-on: [self-hosted]
 
     steps:
       - name: Checkout repository
