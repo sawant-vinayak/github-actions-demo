@@ -1,0 +1,17 @@
+name: Reusable Workflow
+
+on:
+  workflow_call:
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Application
+        run: echo "Building Application"
+
+  Test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Application
+        run: echo "Testing Application"
