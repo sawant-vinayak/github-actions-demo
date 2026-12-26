@@ -7,6 +7,10 @@ jobs:
     steps:
       - name: git checkout
         uses: actions/checkout@v7
+      - name: verify files
+        run: |
+          pwd
+          dir
       - name: setup java 21
         uses: actions/checkout@v7
         with:
