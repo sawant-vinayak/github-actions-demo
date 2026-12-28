@@ -1,0 +1,19 @@
+name: Step Timeout Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Long-running command
+        timeout-minutes: 2
+        run: |
+          echo "Starting execution..."
+          sleep 300
+
+      - name: Next step
+        run: echo "Previous step completed"
