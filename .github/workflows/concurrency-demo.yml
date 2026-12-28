@@ -1,0 +1,25 @@
+name: Concurrency Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start execution
+        run: |
+          echo "Workflow started"
+          date
+
+      - name: Long-running task
+        run: |
+          echo "Simulating a long-running build"
+          sleep 120
+          echo "Build completed"
+
+      - name: Final step
+        run: |
+          echo "Workflow completed"
+          date
