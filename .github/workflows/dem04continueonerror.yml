@@ -1,0 +1,28 @@
+name: Continue On Error Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Build
+        run: echo "Build successful"
+
+      - name: Security Scan
+        id: scan
+        continue-on-error: true
+        run: |
+          echo "Security scan started"
+          exit 1
+
+      - name: Notify Scan Failure
+        if: steps.scan.outcome == 'failure'
+        run: |
+          echo "WARNING: Security scan failed"
+          echo "Please investigate the issue"
+
+      - name: Next Step
+        run: echo "Pipeline continues"
