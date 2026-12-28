@@ -1,0 +1,27 @@
+name: Continue On Error Demo3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step 1 - Build
+        run: echo "Build successful"
+
+      - name: Step 2 - Test
+        id: test
+        continue-on-error: true
+        run: |
+          echo "Testing started"
+          exit 1
+
+      - name: Step 3 - Check Test Result
+        run: |
+          echo "Outcome: ${{ steps.test.outcome }}"
+          echo "Conclusion: ${{ steps.test.conclusion }}"
+
+      - name: Step 4 - Deploy
+        run: echo "Deployment successful"
