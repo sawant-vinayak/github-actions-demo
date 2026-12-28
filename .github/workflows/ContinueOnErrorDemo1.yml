@@ -1,0 +1,24 @@
+name: Continue On Error Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Step 1 - Build
+        run: |
+          echo "Build started"
+          echo "Build completed successfully"
+
+      - name: Step 2 - Test
+        run: |
+          echo "Testing started"
+          exit 1
+
+      - name: Step 3 - Deploy
+        run: |
+          echo "Deployment started"
+          echo "Deployment completed"
