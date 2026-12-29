@@ -1,0 +1,50 @@
+name: GitHub Actions Artifacts Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate build file
+        run: |
+          mkdir -p build-output
+          echo "Hello from GitHub Actions" > build-output/app.txt
+          echo "Build Number: $GITHUB_RUN_NUMBER" >> build-output/app.txt
+          echo "Commit SHA: $GITHUB_SHA" >> build-output/app.txt
+          ls -lh build-output/
+          cat build-output/app.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-build
+          path: build-output/
+          retention-days: 7
+
+  Deploy:
+    needs: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check files before download
+        run: ls -la
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: application-build
+          path: downloaded-files/
+
+      - name: Verify downloaded artifact
+        run: |
+          ls -lh downloaded-files/
+          cat downloaded-files/app.txt
+
+      - name: Simulate deployment
+        run: |
+          echo "Deploying application package..."
+          cat downloaded-files/app.txt
+          echo "Deployment simulation successful"
